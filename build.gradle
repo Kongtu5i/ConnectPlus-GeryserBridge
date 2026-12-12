@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'dev.connectplus'
-version = '1.0.2'
+version = '1.0.3'
 description = 'ConnectPlus-GeyserBridge: trusted Bedrock identity bridge for ConnectPlus on Geyser-ViaProxy'
 
 // 与宿主进程同 JVM 运行。编译基线为 Geyser 2.11.3 / ViaProxy 3.4.13 / Java 21。

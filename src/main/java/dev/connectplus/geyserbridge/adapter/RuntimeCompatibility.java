@@ -17,8 +17,8 @@ public final class RuntimeCompatibility {
         if (!atLeast(geyserVersion, 2, 11, 3)) {
             problems.add("unsupported Geyser version: requires 2.11.3 or later");
         }
-        if (!inSeries(viaProxyVersion, 3, 4, 13)) {
-            problems.add("unsupported ViaProxy version: requires 3.4.x >= 3.4.13");
+        if (!inSeries(viaProxyVersion, 3, 4, 13) && !inSeries(viaProxyVersion, 3, 5, 0)) {
+            problems.add("unsupported ViaProxy version: requires 3.4.x >= 3.4.13 or 3.5.x");
         }
         if (javaFeature < 21) {
             problems.add("unsupported JDK: requires Java 21 or later");
