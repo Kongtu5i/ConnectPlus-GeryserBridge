@@ -24,13 +24,14 @@ class RuntimeCompatibilityTest {
             assertFalse(RuntimeCompatibility.problems(version, "3.4.13", 21, "ViaProxy").isEmpty(), version);
         }
     }
-    @Test void acceptsViaProxy35Series() {
-        for (String version : new String[]{"3.5.0", "3.5.0-SNAPSHOT", "3.5.1", "3.5.123"}) {
+    @Test void acceptsViaProxy3Series() {
+        for (String version : new String[]{"3.0.0", "3.4.12", "3.5.0", "3.5.0-SNAPSHOT",
+                "3.5.1", "3.5.123", "3.6.0", "3.50.0", "3.99.1-SNAPSHOT (git-main-abc123)"}) {
             assertTrue(RuntimeCompatibility.problems("2.11.3", version, 21, "ViaProxy").isEmpty(), version);
         }
     }
-    @Test void rejectsOlderAndUnreviewedViaProxySeries() {
-        for (String version : new String[]{"3.4.12", "3.5", "3.5.x", "3.50.0", "3.6.0", "4.0.0"}) {
+    @Test void rejectsOtherMajorsAndMalformedViaProxyVersions() {
+        for (String version : new String[]{null, "unknown", "2.9.9", "3.5", "3.5.x", "3.0.0 garbage", "4.0.0", "30.0.0"}) {
             assertFalse(RuntimeCompatibility.problems("2.11.3", version, 21, "ViaProxy").isEmpty());
         }
     }

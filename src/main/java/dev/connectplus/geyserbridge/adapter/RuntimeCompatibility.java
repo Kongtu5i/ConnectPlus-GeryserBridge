@@ -17,8 +17,8 @@ public final class RuntimeCompatibility {
         if (!atLeast(geyserVersion, 2, 11, 3)) {
             problems.add("unsupported Geyser version: requires 2.11.3 or later");
         }
-        if (!inSeries(viaProxyVersion, 3, 4, 13) && !inSeries(viaProxyVersion, 3, 5, 0)) {
-            problems.add("unsupported ViaProxy version: requires 3.4.x >= 3.4.13 or 3.5.x");
+        if (!isViaProxy3(viaProxyVersion)) {
+            problems.add("unsupported ViaProxy version: requires 3.x");
         }
         if (javaFeature < 21) {
             problems.add("unsupported JDK: requires Java 21 or later");
@@ -45,16 +45,9 @@ public final class RuntimeCompatibility {
         }
     }
 
-    private static boolean inSeries(String value, int major, int minor, int minimumPatch) {
+    private static boolean isViaProxy3(String value) {
         if (value == null) return false;
         Matcher version = VERSION.matcher(value);
-        if (!version.matches()) return false;
-        try {
-            return Integer.parseInt(version.group(1)) == major
-                    && Integer.parseInt(version.group(2)) == minor
-                    && Integer.parseInt(version.group(3)) >= minimumPatch;
-        } catch (NumberFormatException e) {
-            return false;
-        }
+        return version.matches() && "3".equals(version.group(1));
     }
 }
